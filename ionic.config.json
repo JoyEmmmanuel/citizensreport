@@ -1,0 +1,8 @@
+{
+  "name": "citizensreport",
+  "integrations": {
+    "cordova": {}
+  },
+  "type": "custom",
+  "id": "8dbec7b9"
+}

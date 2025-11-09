@@ -1,0 +1,406 @@
+/* === GLOBAL RESET === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #f7f9fb 0%, #eaf3ff 100%);
+  color: #222;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.4s ease;
+}
+
+/* === HEADER === */
+header {
+  background: #0077ff;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  letter-spacing: 0.5px;
+}
+
+/* === MAIN CONTAINER === */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  border-radius: 1.2rem;
+}
+
+/* === FORMS === */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+input,
+textarea,
+select {
+  padding: 1rem;
+  border-radius: 0.6rem;
+  border: 1px solid #d8dce3;
+  background: #f9fafc;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #0077ff;
+  box-shadow: 0 0 0 3px rgba(0, 119, 255, 0.1);
+  outline: none;
+}
+
+/* === BUTTONS === */
+button {
+  background: #0077ff;
+  color: #fff;
+  padding: 1rem;
+  border: none;
+  border-radius: 0.6rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: #005fcc;
+  transform: translateY(-2px);
+}
+
+.my-reports-btn {
+  background: #28a745;
+}
+.my-reports-btn:hover {
+  background: #1e7e34;
+}
+
+/* === INCIDENT CARDS === */
+.incident-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.2rem;
+}
+
+.incident {
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+  padding: 1.2rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.incident:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.incident h3 {
+  color: #0077ff;
+  font-size: 1.1rem;
+  margin-bottom: 0.4rem;
+}
+
+.incident .meta {
+  color: #666;
+  font-size: 0.85rem;
+  margin-bottom: 0.6rem;
+}
+
+.incident p {
+  line-height: 1.5;
+  color: #333;
+}
+
+.incident-img {
+  width: 100%;
+  border-radius: 0.8rem;
+  margin-bottom: 0.7rem;
+}
+
+/* === CATEGORY BADGES === */
+.category-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.3rem 0.7rem;
+  border-radius: 0.5rem;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+.category-badge.accident {
+  background: #ff4d4d;
+}
+.category-badge.fighting {
+  background: #ffb100;
+}
+.category-badge.rioting {
+  background: #9b59b6;
+}
+.category-badge.other {
+  background: #3498db;
+}
+
+/* === LOADER === */
+.loader {
+  border: 4px solid #dce3f0;
+  border-top: 4px solid #0077ff;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  animation: spin 0.8s linear infinite;
+  margin: 30px auto;
+}
+
+/* === TOAST === */
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1rem 1.4rem;
+  background: #333;
+  color: white;
+  border-radius: 0.7rem;
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity 0.4s ease, bottom 0.3s ease;
+  z-index: 1000;
+}
+.toast.success {
+  background: #28a745;
+}
+.toast.error {
+  background: #e74c3c;
+}
+.toast:not(.hidden) {
+  opacity: 1;
+  bottom: 3rem;
+}
+
+/* === FOOTER === */
+footer {
+  text-align: center;
+  padding: 1rem;
+  background: #f1f4f8;
+  color: #777;
+  font-size: 0.9rem;
+  margin-top: auto;
+}
+
+/* === ANIMATIONS === */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+/* === FILTER SECTION === */
+#filterSection {
+  background: #ffffff;
+  border-radius: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  padding: 1.8rem 1.2rem;
+  margin: 2rem auto;
+  max-width: 600px;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#filterSection:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+#filterSection h3 {
+  font-size: 1.25rem;
+  color: #222;
+  margin-bottom: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+/* === FILTER BUTTONS === */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 0.5rem;
+}
+
+.filter-btn {
+  background: #f4f7fb;
+  border: 1px solid #d9e2ef;
+  color: #0077ff;
+  padding: 0.7rem 1.3rem;
+  border-radius: 2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  min-width: 90px;
+}
+
+.filter-btn:hover {
+  background: #0077ff;
+  color: #fff;
+  border-color: #0077ff;
+  transform: translateY(-1px);
+}
+
+.filter-btn:active {
+  transform: scale(0.97);
+}
+
+.filter-btn.active {
+  background: #005fcc;
+  color: #fff;
+  border-color: #005fcc;
+}
+
+
+
+/* === RESPONSIVE === */
+@media (max-width: 600px) {
+  main {
+    padding: 1rem;
+  }
+  .incident {
+    padding: 1rem;
+  }
+}
+/* === LOGIN SECTION CENTERING === */
+#loginSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: white;
+border-radius: 10px;
+  justify-content: center;
+  min-height: 80vh; /* centers it vertically */
+  text-align: center;
+  padding: 15px;
+}
+.hidden {
+  display: none !important;
+}
+
+#loginSection h2 {
+  margin-bottom: 10px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+#loginSection p {
+  margin-bottom: 20px;
+  color: #333;
+  line-height: 1.5;
+  font-size: 18px;
+}
+
+#loginForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 320px;
+}
+
+#loginForm input {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+#loginForm button {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+#loginForm button:hover {
+  background: #0056b3;
+}
+
+#loginStatus {
+  margin-top: 15px;
+  font-weight: 500;
+  color: #007bff;
+}
+
+/* === HIDE OTHER SECTIONS INITIALLY === */
+.hidden {
+  display: none;
+}
+
+/* Keep footer at bottom */
+body, html {
+  height: 100%;
+}
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}/* ==========================
+   Logout Button Styling
+   ========================== */
+.logout-btn {
+  display: inline-block;
+  background-color: #007bff; /* Primary blue */
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 6px rgba(0, 123, 255, 0.3);
+}
+
+.logout-btn:hover {
+  background-color: #0056b3;
+  box-shadow: 0 3px 8px rgba(0, 86, 179, 0.3);
+  transform: translateY(-1px);
+}
+
+.logout-btn:active {
+  background-color: #004494;
+  transform: translateY(1px);
+}
+
+/* Optional: place it at the center */
+#logoutBtn {
+  display: block;
+  margin: 20px auto;
+}
+
